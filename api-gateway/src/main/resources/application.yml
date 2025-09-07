@@ -1,0 +1,53 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+
+  cloud:
+    gateway:
+      discovery:
+        locator:
+          enabled: true   # enables Eureka service discovery
+          lower-case-service-id: true
+
+      routes:
+        - id: student-service
+          uri: lb://student-details-service
+          predicates:
+            - Path=/students/**
+          filters:
+            - RewritePath=/students/(?<remaining>.*), /studentDetails/v1/${remaining}
+
+        - id: course-service
+          uri: lb://course-service
+          predicates:
+            - Path=/courses/**
+          filters:
+            - RewritePath=/courses/(?<remaining>.*), /courseDetails/v1/${remaining}
+
+        - id: aggregator-service
+          uri: lb://aggregator-service
+          predicates:
+            - Path=/common/**
+
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+
+logging:
+  level:
+    org.springframework.cloud.gateway: DEBUG
+    org.springframework.web: DEBUG
+    reactor.netty.http.client: DEBUG
+    org.springframework.boot.autoconfigure.web: DEBUG
+    org.springframework.cloud.gateway.handler.RoutePredicateHandlerMapping: TRACE
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"

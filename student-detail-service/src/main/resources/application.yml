@@ -1,0 +1,50 @@
+#spring:
+#  application:
+#    name: student-details-service
+#
+#  # H2 Database configuration
+#  datasource:
+#    url: jdbc:h2:mem:studentdb
+#    driver-class-name: org.h2.Driver
+#    username: sa
+#    password:
+#
+#  jpa:
+#    hibernate:
+#      ddl-auto: update
+#    show-sql: true
+#
+#  h2:
+#    console:
+#      enabled: true
+#      path: /h2-console
+#
+#server:
+#  port: 8081
+#
+#eureka:
+#  client:
+#    service-url:
+#      defaultZone: http://localhost:8761/eureka/
+#    fetch-registry: true
+#    register-with-eureka: true
+#
+#management:
+#  endpoints:
+#    web:
+#      exposure:
+#        include: info, health
+#  endpoint:
+#    health:
+#      show-details: always
+#  info:
+#    env:
+#      enabled: true
+#    build:
+#      enabled: true
+#
+#info:
+#  app:
+#    name: student-details-service
+#    version: 1.0.0
+#    description: Service providing student details
